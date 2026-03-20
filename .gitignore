@@ -1,0 +1,67 @@
+# ============================================================================
+# .gitignore for LaTeX projects
+# ============================================================================
+# This file tells Git which files to ignore. LaTeX generates a LOT of
+# temporary files when you compile — none of them belong in your repository.
+# Only your .tex, .bib, images, and this .gitignore need to be tracked.
+# ============================================================================
+
+# --- Main output ---
+# PDFs are tracked so people can preview the compiled template on GitHub.
+# *.pdf
+
+# --- Core LaTeX auxiliary files ---
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+
+# --- Bibliography ---
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+
+# --- Nomenclature ---
+*.nlo
+*.nls
+*.ilg
+
+# --- Index ---
+*.idx
+*.ind
+
+# --- Listings ---
+*.lol
+
+# --- hyperref bookmarks ---
+*.brf
+
+# --- Other tools ---
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.dvi
+
+# --- MiKTeX specific ---
+*.maf
+*.mtc*
+*.mlf*
+*.mlt*
+
+# --- Editor backup/temp files ---
+*~
+*.swp
+*.bak
+*.tmp
+
+# --- OS junk ---
+Thumbs.db
+.DS_Store
