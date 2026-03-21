@@ -1,0 +1,41 @@
+% ============================================================================
+% Frontpage
+% ============================================================================
+% This file defines the title page. It is pulled into main.tex via \input{}.
+% Edit the author name and student ID below.
+% The title is pulled automatically from \Title (defined in main.tex).
+% ============================================================================
+
+\begin{titlepage}
+\begin{center}
+
+\vspace{2cm}
+
+% DTU logo (official PDF, Corporate Red).
+% width=0.35\textwidth keeps it sharp — the file is high resolution.
+% \vspace around the logo respects the DTU clear-zone requirement.
+\vspace{0.5cm}
+\includegraphics[width=0.35\textwidth]{root/dtu_logo.pdf}
+\vspace{0.5cm}
+
+\vspace{3cm}
+
+% --- Report title with DTU red horizontal rules ---
+{\color{dtured}\hrule height 2pt}
+\vspace{0.5cm}
+{\huge \bfseries \Title}
+\vspace{0.5cm}
+{\color{dtured}\hrule height 2pt}
+
+\vspace{1.5cm}
+
+% --- Author ---
+\textsc{\textbf{Author}}\\[0.5cm]
+Your Name — sXXXXXX  % ← replace with your name and student ID
+
+\vfill  % push the date to the bottom of the page
+
+\today
+
+\end{center}
+\end{titlepage}

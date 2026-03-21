@@ -1,0 +1,326 @@
+% ============================================================================
+% DTU Report Template — Main Document
+% ============================================================================
+% This is the root file that pulls everything together.
+% Compile with: latexmk -pdf main.tex
+% Nomenclature is built automatically via .latexmkrc — no manual makeindex needed.
+% ============================================================================
+
+\documentclass[12pt, oneside, a4paper, english]{article}
+
+% ============================================================================
+% SECTION 1: Encoding & Language
+% ============================================================================
+
+% fontenc — selects the font encoding for output.
+% T1 gives access to accented European characters (æ, ø, å) in the PDF.
+\usepackage[T1]{fontenc}
+
+% helvet — loads Helvetica as the sans-serif font (virtually identical to Arial).
+% Used for the DTU describer text in the footer. Does not change the body font.
+\usepackage{helvet}
+
+% inputenc — tells LaTeX what encoding YOUR .tex files are saved in.
+% utf8 is the modern standard; lets you type æ, ø, å directly in the source.
+\usepackage[utf8]{inputenc}
+
+% babel — language-specific hyphenation and typographic rules.
+% 'english' sets English as the document language.
+\usepackage[english]{babel}
+
+% ============================================================================
+% SECTION 2: Page Layout
+% ============================================================================
+
+% geometry — controls page size, margins, and header/footer spacing.
+% headheight must be large enough for the logo in the header.
+\usepackage[
+    margin=2.54cm,
+    headheight=26pt,
+    includeheadfoot
+]{geometry}
+
+% fancyhdr — customises headers and footers (page numbers, logos, titles).
+\usepackage{fancyhdr}
+
+% lastpage — provides \pageref{LastPage} so you can print "Page X of Y".
+\usepackage{lastpage}
+
+% setspace — easy line-spacing commands (\doublespacing, \singlespacing).
+\usepackage{setspace}
+
+% lscape — provides the 'landscape' environment for wide tables or figures.
+\usepackage{lscape}
+
+% ============================================================================
+% SECTION 3: Mathematics
+% ============================================================================
+
+% mathptmx — switches body and math fonts to Times New Roman (IEEE standard).
+% Must be loaded BEFORE amsmath so that math symbols render in Times correctly.
+\usepackage{mathptmx}
+
+% amsmath — the core maths package: align, equation*, matrices, etc.
+% Load this whenever you write any equations.
+\usepackage{amsmath}
+
+% ============================================================================
+% SECTION 4: Tables & Figures
+% ============================================================================
+
+% graphicx — lets you include images with \includegraphics.
+\usepackage{graphicx}
+
+% booktabs — professional-quality tables with \toprule, \midrule, \bottomrule.
+% Never use vertical lines (|) or \hline with booktabs.
+\usepackage{booktabs}
+
+% caption — fine-tunes caption formatting for figures and tables.
+\usepackage{caption}
+
+% multirow — allows table cells that span multiple rows.
+\usepackage{multirow}
+
+% float — provides the [H] placement option ("put it exactly Here").
+\usepackage{float}
+
+% threeparttable — adds notes below a table (useful for footnotes in tables).
+\usepackage[flushleft]{threeparttable}
+
+% ============================================================================
+% SECTION 5: Units, Circuits & Plots (Electrical Engineering)
+% ============================================================================
+
+% siunitx — typeset numbers and SI units consistently.
+% Usage: \qty{230}{\volt}, \qty{50}{\hertz}, \num{3.14e8}
+\usepackage{siunitx}
+
+% circuitikz — draw circuit diagrams directly in LaTeX.
+% Usage: \begin{circuitikz} ... \draw (0,0) to[R, l=$R_1$] (2,0); \end{circuitikz}
+\usepackage{circuitikz}
+
+% pgfplots — create publication-quality data plots.
+% Usage: \begin{axis} \addplot coordinates {(0,0)(1,1)}; \end{axis}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}  % use a recent compatibility level
+
+% ============================================================================
+% SECTION 6: Code Listings
+% ============================================================================
+
+% listings — include and format source code blocks.
+\usepackage{listings}
+
+% color — basic colour support (used by listings for syntax highlighting).
+\usepackage{color}
+
+% xcolor — extended colours; lets you define custom colours like DTU red.
+\usepackage{xcolor}
+
+% matlab-prettifier — MATLAB-specific syntax highlighting for listings.
+% 'framed' draws a border; 'numbered' adds line numbers.
+\usepackage[framed, numbered]{matlab-prettifier}
+
+% ============================================================================
+% SECTION 7: Typography & Formatting
+% ============================================================================
+
+% titlesec — customise section/subsection heading appearance.
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{1em}{\MakeUppercase}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+
+% titling — access \thetitle, \theauthor, \thedate after \maketitle.
+\usepackage{titling}
+
+% enumitem — customise list environments (itemize, enumerate, description).
+\usepackage{enumitem}
+
+% tocloft — customise the Table of Contents layout.
+\usepackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\large\bfseries}
+\renewcommand{\cftloftitlefont}{\large\bfseries}
+\renewcommand{\cftlottitlefont}{\large\bfseries}
+\setlength{\cftbeforesecskip}{3pt}
+\setlength{\cftbeforesubsecskip}{1pt}
+
+% comment — provides \begin{comment}...\end{comment} to block-comment text.
+\usepackage{comment}
+
+% changepage — adjust margins for individual pages or sections.
+\usepackage{changepage}
+
+% lipsum — generates dummy "Lorem ipsum" text for testing layouts.
+% Remove this package once you replace placeholder text with real content.
+\usepackage{lipsum}
+
+% ============================================================================
+% SECTION 8: References & Cross-referencing
+% ============================================================================
+
+% hyperref — makes cross-references and citations clickable in the PDF.
+% Also generates PDF bookmarks. Load near the end of the preamble.
+\usepackage{hyperref}
+
+% cleveref — smarter cross-referencing: \cref{fig:x} auto-inserts "Figure".
+% MUST be loaded AFTER hyperref to work correctly.
+\usepackage{cleveref}
+
+% ============================================================================
+% SECTION 9: Nomenclature
+% ============================================================================
+
+% nomencl — creates a list of symbols and abbreviations.
+% After compiling, run: makeindex main.nlo -s nomencl.ist -o main.nls
+\usepackage[english]{nomencl}
+\makenomenclature
+
+% ============================================================================
+% SECTION 10: Custom Colours
+% ============================================================================
+
+% DTU's official red colour — use for rules, headings, or accents.
+\definecolor{dtured}{HTML}{990000}
+
+% ============================================================================
+% SECTION 11: Document Metadata
+% ============================================================================
+
+% Set the document title here. It is reused on the frontpage and in headers.
+\title{Title of the document}
+
+% Access the title as \Title for use in headers (LaTeX internals trick).
+\makeatletter
+\let\Title\@title
+\makeatother
+
+% Set paragraph indentation width.
+\setlength{\parindent}{2em}
+
+% ============================================================================
+% SECTION 12: Header & Footer Configuration
+% ============================================================================
+
+\pagestyle{fancy}
+\fancyhf{}  % clear all default header/footer fields
+
+% Header: document title on the left, current section on the right.
+\lhead{\Title}
+\rhead{\nouppercase{\rightmark}}
+
+% Footer: DTU logo + university 'describer' on the left, page number in the centre.
+% Per designguide.dtu.dk/brand-hierarchy the describer must be:
+%   - In DTU red, bold (Neo Sans Pro Medium equivalent)
+%   - Stacked: "Technical / University of / Denmark"
+%   - Positioned to the right of the logo with clear-zone spacing
+% Per designguide.dtu.dk/logo the describer text must be noticeably smaller
+% than the logo. The text top-aligns with the "DTU" lettering in the logo.
+% A vertical rule separates logo from text, matching the brand hierarchy examples.
+\lfoot{%
+    \raisebox{-0.4cm}{\includegraphics[height=1.5cm]{root/dtu_logo.pdf}}%
+    \hspace{0.3cm}%
+    \raisebox{-0.21cm}{%
+        \begin{tabular}[b]{@{}l@{}}
+            {\scriptsize\sffamily\bfseries\color{dtured}Technical}\\[-1pt]
+            {\scriptsize\sffamily\bfseries\color{dtured}University of}\\[-1pt]
+            {\scriptsize\sffamily\bfseries\color{dtured}Denmark}
+        \end{tabular}%
+    }%
+}
+\cfoot{\thepage}
+
+% Header and footer rule thickness.
+\renewcommand{\headrulewidth}{1pt}
+\renewcommand{\footrulewidth}{1pt}
+
+% Adjust spacing so the footer logo does not overlap text.
+% headheight is already set to 26pt in geometry above — do NOT set it again
+% here, as a conflicting value causes fancyhdr warnings.
+\setlength{\footskip}{50pt}
+
+% ============================================================================
+% SECTION 13: Code Listing Style
+% ============================================================================
+
+\lstset{
+    language=Matlab,
+    style=Matlab-editor,
+    basicstyle=\normalsize\mlttfamily,
+    numbers=left,
+    numberstyle={\scriptsize\color{black}},
+    numbersep=0.5cm
+}
+
+% ============================================================================
+% SECTION 14: Custom List (Step-by-step lists)
+% ============================================================================
+
+% Creates a "steps" list: Step 1:, Step 2:, etc.
+\newlist{steps}{enumerate}{1}
+\setlist[steps, 1]{leftmargin=1.5cm, label=Step \arabic*:}
+
+% ============================================================================
+% BEGIN DOCUMENT
+% ============================================================================
+
+\begin{document}
+
+% --- Front matter (roman page numbers: i, ii, iii, ...) ---
+\pagenumbering{roman}
+\input{sources/0_frontpage.tex}
+
+% --- Abstract (still roman numeral front matter, not listed in TOC) ---
+\newpage
+\begin{abstract}
+This report investigates \ldots\ % ← replace with your actual abstract.
+\lipsum[1]  % placeholder text — delete this line when writing your abstract.
+\end{abstract}
+\thispagestyle{fancy}
+
+% --- Table of Contents ---
+\newpage
+\tableofcontents                % removed \doublespacing and \baselinestretch 
+\thispagestyle{fancy}           % — these caused inconsistent spacing, 
+                                % single spacing is correct for TOC
+
+% --- Main body (arabic page numbers: 1, 2, 3, ...) ---
+\newpage
+\pagenumbering{arabic}
+\fancyfoot[C]{\thepage}         % plain number only — IEEE standard
+
+\section{Introduction} \label{ch1}
+\input{sources/1_introduction.tex}
+
+% --- Back matter (continues arabic numbering — no reset) ---
+% IEEE standard: back matter continues the same arabic sequence as body.
+% Do NOT reset to Roman numerals here.
+
+% List of Figures
+\newpage
+\addcontentsline{toc}{section}{List of Figures}
+\listoffigures
+\thispagestyle{fancy}
+
+% List of Tables
+\newpage
+\addcontentsline{toc}{section}{List of Tables}
+\listoftables
+\thispagestyle{fancy}
+
+% Nomenclature (abbreviations and symbols)
+\newpage
+\addcontentsline{toc}{section}{Nomenclature}
+\input{sources/9_nomenclat.tex}
+
+% References — IEEE citation style (numbered, e.g. [1])
+\newpage
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{ieeetr}      % moved BEFORE \bibliography — correct order
+\bibliography{document.bib}
+
+% Appendix
+\newpage
+\appendix
+\section{First Appendix Title} \label{app:A}
+
+\end{document}
